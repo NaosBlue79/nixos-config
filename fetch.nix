@@ -31,13 +31,13 @@
     ];
 
     speed = 1.0;
-    spin = "xy";
-    shading = #".,-~:;=!*#$@";
+    spin = "y";
+    shading = ".,-~:;=!*#$@";
               #" ․⁚⁖⁘⁙";
               #" ░▒▓█";
               #"oO8oO0QoQ0o8Oo";
               #"NaosBlue79";
-              "\/-=+|><";
+              #"\/-=+|><";
     light = "top-left";
   };
 }

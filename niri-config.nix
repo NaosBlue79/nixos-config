@@ -35,7 +35,7 @@
           ];
 
           binds = with config.lib.niri.actions; [
-            { mod = [ "Super" ]; key = "T"; action = spawn "ghostty"; }
+            { mod = [ "Super" ]; key = "T"; action = spawn "kitty"; }
             { mod = [ "Super" ]; key = "D"; action = spawn "wofi --show drun"; }
             { mod = [ "Super" ]; key = "Q"; action = spawn  close-window; }
             { mod = [ "Super" "Ctrl" ]; key = "L"; action = spawn "swaylock"; }

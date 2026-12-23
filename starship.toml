@@ -1,0 +1,25 @@
+# ~/.config/starship.toml — imported by the .nix module above
+
+# Keep the prompt on two lines so long paths stay readable
+add_newline = true
+
+[directory]
+# Shows your current directory in the prompt
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold cyan"
+truncation_length = 3        # shows last 3 path components (~/…/foo/bar)
+truncate_to_repo = true      # truncates relative to git repo root
+home_symbol = "~"
+read_only = " 🔒"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = ""
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration](bold yellow) "

@@ -34,6 +34,14 @@
   networking.hostName = "znet";
   networking.networkmanager.enable = true;
 
+  users.users.mz.linger = true;
+
+#  services.searxng = {
+#    enable = true;
+#    settings.server.port = 8888;
+#    settings.search.formats = [ "html" "json" ];
+#  };
+
   # Left as `false` for WireGuard / Proton VPN. If you ever drop those,
   # "loose" is a narrower setting that keeps some anti-spoofing protection.
   networking.firewall.checkReversePath = false;
@@ -60,14 +68,16 @@
     config.common.default = "*";
   };
 
-  # MOVED: programs.nixvim now lives in home.nix. Nixvim generates a *user's*
-  # Neovim config, so it belongs in the Home Manager namespace.
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings.General.Experimental = true;
+  };
 
-  # REMOVED: security.polkit.enable and services.dbus.enable.
-  # Both default to true in NixOS, so they were no-ops.
+  #hardware.bluetooth.enable = true;
+  #hardware.bluetooth.powerOnBoot = true;
 
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
+  services.blueman.enable = true;
 
   services.printing.enable = true;
 
@@ -83,19 +93,16 @@
   users.users."mz" = {
     isNormalUser = true;
     description = "mz";
-    # "video" added for backlight control (brightnessctl).
     extraGroups = [ "networkmanager" "wheel" "video" ];
   };
-
-  # REMOVED: the home-manager block that duplicated flake.nix, plus the
-  # commented-out copy of it. All home-manager settings are in flake.nix now.
 
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
+  programs.steam = {
+    enable = true;
+  };
 
-  # Trimmed to things the *system* needs, or that must exist outside any
-  # user session. Interactive tools moved to home.packages in home.nix.
   environment.systemPackages = with pkgs; [
     home-manager # for the `home-manager` CLI
     nh # system rebuild helper
@@ -105,9 +112,11 @@
     wireguard-tools # needs root to manage interfaces
     proton-vpn # needs daemon / NetworkManager integration
     brightnessctl # backlight, paired with the "video" group above
+    xwayland-satellite #required for Steam on Niri due to X11 compositor
   ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
+    nerd-fonts.jetbrains-mono
   ];
 }

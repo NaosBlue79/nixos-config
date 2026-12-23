@@ -1,31 +1,10 @@
  { config, lib, pkgs, ... }:
 
-let
-  mocha = {
-    rosewater = "#f5e0dc";
-    flamingo = "#f2cdcd";
-    pink = "#f5c2e7";
-    mauve = "#cba6f7";
-    red = "#f38ba8";
-    maroon = "#eba0ac";
-    peach = "#fab387";
-    yellow = "#f9e2af";
-    green = "#a6e3a1";
-    teal = "#94e2d5";
-    sky = "#89dceb";
-    sapphire = "#74c7ec";
-    blue = "#89b4fa";
-    lavender = "#b4befe";
-    text = "#cdd6f4";
-    surface0 = "#313244";
-    surface1 = "#45475a";
-    base = "#1e1e2e";
-    crust = "#11111b";
-  };
-in
 {
   programs.niri = {
     settings = {
+
+      prefer-no-csd = true;
 
       input = {
         keyboard.xkb.layout = "us";
@@ -44,8 +23,9 @@ in
         focus-ring = {
           enable = false;
           width = 1;
-          active.color = mocha.surface1;
-          inactive.color = mocha.surface1;
+          active.color = "#7fc8ff";
+          inactive.color = "#505050";
+          urgent.color = "#9b0000";
         };
 
 
@@ -77,11 +57,11 @@ in
         #
         # Applications
         #
-        "Mod+Return".action = spawn "ghostty";
-        "Mod+T".action = spawn "ghostty";
+        "Mod+Return".action = spawn "kitty";
+        "Mod+T".action = spawn "kitty";
         "Mod+D".action = spawn "wofi" "--show" "drun";
         "Mod+E".action = spawn "thunar";
-        "Mod+B".action = spawn "firefox";
+        "Mod+B".action = spawn "librewolf";
 
         #
         # Session
@@ -90,7 +70,7 @@ in
         "Mod+Shift+Q".action = quit;
 
         "Mod+Ctrl+L".action =
-          spawn "swaylock" "-f" "-c" mocha.crust;
+          spawn "swaylock" "-f" "-c" "#9b0000";
 
         #"Mod+Shift+C".action = reload-config;
 

@@ -21,15 +21,21 @@
       mouse = "a";
       clipboard = "unnamedplus";
       termguicolors = true;
+      wrap = true;
+      breakindent = true;
+      linebreak = true;
+      breakindentopt = "shift:2";
     };
 
 
     plugins = {
       lualine.enable = true;
       web-devicons.enable = true;
-      treesitter.enable = true;
       neo-tree.enable = true;
-
+      nvim-autopairs.enable = true;
+      gitsigns.enable = true;
+      indent-blankline.enable = true;
+      treesitter.enable = true;
 
       telescope = {
         enable = true;
@@ -40,9 +46,14 @@
         };
       };
 
-      nvim-autopairs.enable = true;
-      gitsigns.enable = true;
-      indent-blankline.enable = true;
+      orgmode = {
+        enable = true;
+          settings = {
+            org_agenda_files = "~/org/**/*";
+            org_default_notes_file = "~/org/inbox.org";
+            org_todo_keywords = [ "TODO" "INPROGRESS" "|" "DONE" ];
+          };
+      };
 
       lsp = {
         enable = true;
